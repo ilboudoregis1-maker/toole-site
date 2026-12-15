@@ -38,7 +38,7 @@
     }
     IDS.forEach(function (id) {
       var e = el(id); if (!e) return;
-      var v = parseInt(e.textContent, 10) || 0;
+      var v = parseInt(String(e.textContent).replace(/\D/g,""), 10) || 0;
       if (on) { if (v > 0 && c[id] !== v) { c[id] = v; ch = true; } }
       else if (v === 0 && c[id] > 0) e.textContent = String(c[id]);
     });
