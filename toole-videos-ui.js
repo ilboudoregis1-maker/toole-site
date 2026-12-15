@@ -282,7 +282,7 @@ var a=u?fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}):Promise.rej
 return a.catch(function(){return fetch("https://res.cloudinary.com/mydh3xtz/video/upload/toole/"+path).then(function(r){if(!r.ok)throw 0;return r.blob()})})}
 function b64(bl){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(bl)})}
 function dl(it){var path=it.__p;if(!path)return;var name="TOOLE_"+Date.now()+(/webm$/.test(path)?".webm":".mp4");toast("Téléchargement…");
-blobOf(path).then(function(bl){
+blobOf(path).then(function(bl){if(window.__tfinBlob){var nb=it.querySelector(".tvn b");return window.__tfinBlob(bl,nb?nb.textContent:"")}
 var N=window.TooleNative,S=window.TooleSaver,P=window.Capacitor&&window.Capacitor.Plugins;
 if(S&&S.saveBase64)return b64(bl).then(function(d){S.saveBase64(d,name,bl.type||"video/mp4");toast("Vidéo enregistrée dans Téléchargements")});
 if(N&&N.saveVideoBase64)return b64(bl).then(function(d){N.saveVideoBase64(d,name);toast("Vidéo enregistrée dans Téléchargements")});
@@ -292,3 +292,5 @@ var a=document.createElement("a");a.href=window.URL.createObjectURL(bl);a.downlo
 setInterval(function(){var sc=document.getElementById("tvScr");if(!sc)return;
 sc.querySelectorAll(".tvi").forEach(function(it){it.querySelectorAll(".tvr button").forEach(function(b){var i=b.querySelector("i");if(!i)return;if(/↗/.test(i.textContent)&&!b.__dw){b.__dw=1;b.classList.remove("tk-sh");b.classList.add("tk-dw");b.onclick=function(e){e.stopPropagation();dl(it)}}})})},1200);
 }catch(e){}})();
+
+/*fin-obl*/

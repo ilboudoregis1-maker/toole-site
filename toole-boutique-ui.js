@@ -1,0 +1,64 @@
+(function(){
+if(window.__tbui)return;window.__tbui=1;
+var GR=["linear-gradient(135deg,#00c2e0,#2f6fe0)","linear-gradient(135deg,#7c3aed,#c026d3)","linear-gradient(135deg,#f59e0b,#ef4444)","linear-gradient(135deg,#10b981,#0ea5e9)","linear-gradient(135deg,#ec4899,#f97316)","linear-gradient(135deg,#6366f1,#06b6d4)"];
+function ic(n,s,m){return window.TIco?window.TIco(n,s,m):""}
+function E(t,c,h){var e=document.createElement(t);if(c)e.style.cssText=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ME(){try{if(typeof me==="function")return me()}catch(e){}try{return sess().user.id}catch(e){return null}}
+async function A(path){var r=await api(path,{});if(r&&typeof r.json==="function"){try{r=await r.json()}catch(e){r=null}}return r}
+function dark(){try{var n=[document.body,document.documentElement];for(var i=0;i<2;i++){var c=getComputedStyle(n[i]).backgroundColor.match(/[\d.]+/g);if(c&&(c.length<4||+c[3]>0))return(c[0]*299+c[1]*587+c[2]*114)/1000<128}}catch(e){}return false}
+function th(){var d=dark();return{d:d,bg:d?"#0b1220":"#f4f7fb",card:d?"#151c2b":"#ffffff",tx:d?"#e8eef7":"#0f172a",sub:d?"#9aa7b8":"#64748b",bd:d?"rgba(255,255,255,.10)":"rgba(15,23,42,.08)",soft:d?"rgba(255,255,255,.06)":"#eef3fb",sh:d?"0 6px 18px rgba(0,0,0,.35)":"0 6px 18px rgba(15,23,42,.07)"}}
+function grad(n){var h=0,s=String(n||"?");for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return GR[h%GR.length]}
+function ava(n,sz,fs){var l=(String(n||"?").trim().charAt(0)||"?").toUpperCase();return E("div","width:"+sz+"px;height:"+sz+"px;border-radius:"+Math.round(sz*.32)+"px;background:"+grad(n)+";color:#fff;font-weight:800;font-size:"+fs+"px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.14)",esc(l))}
+function sty(){if(document.getElementById("tbuis"))return;var z=document.createElement("style");z.id="tbuis";z.textContent="@keyframes tbuish{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes tbuipg{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes tbuiin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes tbuifl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}#tbTab .tbi{animation:tbuiin .35s ease both}#tbTab button:active,#tbTab .tbc:active{transform:scale(.98)}#tbTab ::-webkit-scrollbar{display:none}";document.head.appendChild(z)}
+var CL="display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;";
+function illus(t){var a=t.d?"#7fb2ff":"#2f6fe0",b=t.d?"#1d2a44":"#dbe8ff";return '<svg viewBox="0 0 200 150" width="190" height="143" style="display:block;margin:0 auto;animation:tbuifl 3.6s ease-in-out infinite"><ellipse cx="100" cy="136" rx="62" ry="7" fill="'+b+'"/><rect x="42" y="62" width="116" height="70" rx="8" fill="'+b+'"/><rect x="52" y="82" width="42" height="50" rx="5" fill="#fff" opacity=".9"/><rect x="104" y="82" width="44" height="30" rx="5" fill="#fff" opacity=".9"/><rect x="62" y="96" width="22" height="36" rx="3" fill="'+a+'" opacity=".85"/><path d="M34 62l10-30h112l10 30z" fill="'+a+'"/><path d="M34 62c0 7 6 12 13 12s13-5 13-12c0 7 6 12 13 12s13-5 13-12c0 7 6 12 13 12s13-5 13-12c0 7 6 12 13 12s13-5 13-12" fill="#00c2e0"/><circle cx="168" cy="30" r="4" fill="#f5a524"/><circle cx="26" cy="48" r="3" fill="#00c2e0"/><path d="M176 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f5a524"/></svg>'}
+function skel(t){var s="";for(var i=0;i<3;i++)s+='<div style="display:flex;gap:12px;align-items:center;padding:14px;margin-bottom:10px;border-radius:20px;background:'+t.card+';border:1px solid '+t.bd+'"><div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(90deg,'+t.soft+',rgba(128,128,128,.18),'+t.soft+');background-size:200% 100%;animation:tbuish 1.4s linear infinite"></div><div style="flex:1"><div style="height:14px;width:55%;border-radius:7px;margin-bottom:9px;background:linear-gradient(90deg,'+t.soft+',rgba(128,128,128,.18),'+t.soft+');background-size:200% 100%;animation:tbuish 1.4s linear infinite"></div><div style="height:11px;width:80%;border-radius:6px;background:linear-gradient(90deg,'+t.soft+',rgba(128,128,128,.18),'+t.soft+');background-size:200% 100%;animation:tbuish 1.4s linear infinite"></div></div></div>';return s}
+function openShop(r){if(window.TooleBiz&&window.TooleBiz.shop)window.TooleBiz.shop(r)}
+function openMine(){if(typeof window.__tbMine==="function")window.__tbMine()}
+function btn(label,t,solid){var b=E("button",solid?"display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#00c2e0,#2f6fe0);box-shadow:0 8px 18px rgba(47,111,224,.3)":"display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:1px solid "+t.bd+";border-radius:14px;padding:12px;font-size:14px;font-weight:800;color:"+t.tx+";background:"+t.soft,label);b.type="button";return b}
+function steps(t){var S=[["clock","Fais ta demande","Choisis le nom de ta boutique. L’ouverture est payante : 1000 FCFA, une fois ta demande traitée."],["camera","Remplis ta vitrine","Ajoute tes produits en photos, avec leur prix."],["bag","Reçois les commandes","Les clients te commandent par message direct."]];
+return '<div style="margin-top:6px;border-radius:22px;background:'+t.card+';border:1px solid '+t.bd+';padding:16px;box-shadow:'+t.sh+'"><div style="font-weight:800;font-size:15px;margin-bottom:12px">À propos</div>'+S.map(function(s,i){return '<div style="display:flex;gap:12px;align-items:flex-start;'+(i?"margin-top:14px":"")+'"><div style="width:38px;height:38px;border-radius:12px;background:'+t.soft+';color:#2f6fe0;display:flex;align-items:center;justify-content:center;flex:none">'+ic(s[0],20,0)+'</div><div style="flex:1;min-width:0"><div style="font-weight:800;font-size:14px">'+(i+1)+". "+s[1]+'</div><div style="font-size:13px;color:'+t.sub+';margin-top:2px;line-height:1.4">'+s[2]+'</div></div></div>'}).join("")+'</div>'}
+function page(id,title,t,icon){var o=E("div","position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147480000;display:flex;flex-direction:column;font-family:system-ui,-apple-system,sans-serif;padding-top:env(safe-area-inset-top,0px);background:"+t.bg+";color:"+t.tx+";animation:tbuipg .25s ease");o.id=id;
+var h=E("div","display:flex;align-items:center;gap:8px;padding:10px 12px;background:"+t.card+";border-bottom:1px solid "+t.bd);
+var k=E("button","border:0;background:transparent;font-size:24px;color:"+t.tx+";padding:2px 8px;width:auto!important;margin:0!important;flex:none;box-shadow:none","←");k.type="button";k.onclick=function(){o.remove()};h.appendChild(k);
+h.appendChild(E("div","font-weight:800;font-size:17px;flex:1;text-align:left",title));
+if(icon){var s=E("button","border:0;border-radius:14px;height:42px;padding:0 12px;display:flex;align-items:center;background:"+t.soft+";color:#2f6fe0;font-size:20px;width:auto!important;margin:0!important;flex:none;box-shadow:none",ic("store",24,0)||"🏪");s.type="button";s.setAttribute("aria-label","Mon espace boutique");s.onclick=space;h.appendChild(s)}
+o.appendChild(h);var c=E("div","flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))");o.appendChild(c);document.body.appendChild(o);return{o:o,c:c}}
+function space(){if(document.getElementById("tbSpace"))return;var t=th(),p=page("tbSpace","Mon espace boutique",t,false);
+var hero=E("div","position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;background:linear-gradient(135deg,#0a2a66 0%,#2f6fe0 58%,#00c2e0 100%);color:#fff",
+"<div style='width:52px;height:52px;border-radius:17px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin-bottom:14px'>"+ic("store",28,0)+"</div><div style='font-weight:800;font-size:26px'>Boutiques</div><div style='font-size:14px;line-height:1.45;opacity:.92;margin-top:6px'>Découvre les commerçants et créateurs de TÕÕLé, et commande en un seul message.</div>");
+p.c.appendChild(hero);var body=E("div","margin-top:14px","<p style='opacity:.7'>Chargement…</p>");p.c.appendChild(body);
+A("/rest/v1/business_accounts?select=user_id,shop_name,description&user_id=eq."+ME()).then(function(r){if(!Array.isArray(r))throw 1;var mine=r[0]||null;body.innerHTML="";
+var cta=E("div","border-radius:22px;padding:16px;background:"+t.card+";border:1px solid "+t.bd+";box-shadow:"+t.sh);
+if(mine){cta.appendChild(E("div","margin-bottom:12px","<div style='font-size:12px;font-weight:800;color:#2f6fe0'>MA BOUTIQUE</div><div style='font-weight:800;font-size:18px'>"+esc(mine.shop_name)+"</div>"));var g=btn(ic("bag",18,0)+"Gérer mes produits",t,true);g.onclick=function(){openShop(mine)};cta.appendChild(g)}
+else{cta.appendChild(E("div","","<div style='font-weight:800;font-size:16px'>Ouvre ta boutique</div><div style='font-size:13px;color:"+t.sub+";margin-top:2px;line-height:1.4'>Présente tes produits et reçois des commandes.</div>"));cta.appendChild(E("div","margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(245,165,36,.14);border:1px solid rgba(245,165,36,.5);font-size:13px;line-height:1.45","<b>💳 Boutique payante</b><br>L’ouverture d’une boutique est payante : <b>1000 FCFA</b>, à régler une fois ta demande traitée."));var ob=btn("Ouvrir ma boutique",t,true);ob.onclick=openMine;cta.appendChild(ob)}
+body.appendChild(cta);body.appendChild(E("div","margin-top:14px",steps(t)))}).catch(function(){body.innerHTML="<p>Connexion impossible. Reviens en arrière puis réessaie.</p>"})}
+async function build(o,c,t){
+c.innerHTML=skel(t);
+var rows=null,cnt={};
+try{rows=await A("/rest/v1/business_accounts?select=user_id,shop_name,description,avant_jusqua&order=created_at.desc&limit=100")}catch(e){rows=null}
+if(!o.isConnected)return;
+if(!Array.isArray(rows)){c.innerHTML="";var er=E("div","text-align:center;padding:30px 20px","<div style='font-weight:800;margin-bottom:12px'>Connexion impossible</div>");var rb=btn("Réessayer",t,true);rb.onclick=function(){build(o,c,t)};er.appendChild(rb);c.appendChild(er);return}
+if(!rows.length){c.innerHTML="<div style='text-align:center;padding:40px 16px'>"+illus(t)+"<div style='font-weight:800;font-size:18px;margin-top:10px'>Aucune boutique pour le moment</div><div style='font-size:14px;color:"+t.sub+";margin-top:6px;line-height:1.5'>Touche l’icône boutique en haut pour ouvrir la tienne.</div></div>";return}
+try{var PC=await A("/rest/v1/business_products?select=owner_id&active=eq.true&limit=1000");if(Array.isArray(PC))PC.forEach(function(x){cnt[x.owner_id]=(cnt[x.owner_id]||0)+1})}catch(e){}
+if(!o.isConnected)return;
+var now=Date.now(),uid=ME();
+function feat(r){return r.avant_jusqua&&new Date(r.avant_jusqua).getTime()>now}
+rows.sort(function(a,b){return(feat(b)?1:0)-(feat(a)?1:0)});
+c.innerHTML="";
+var q=E("input","display:block;width:100%;box-sizing:border-box;padding:13px 18px;border-radius:26px;border:1px solid "+t.bd+";background:"+t.card+";color:"+t.tx+";font-size:15px;outline:0");q.placeholder="Rechercher une boutique";q.type="search";c.appendChild(q);
+var L=E("div","");c.appendChild(L);
+function card(r,i){var f=feat(r),n=cnt[r.user_id]||0;var d=E("div","margin-top:12px;border-radius:22px;overflow:hidden;background:"+t.card+";border:1px solid "+(f?"#f5a524":t.bd)+";box-shadow:"+t.sh+";animation-delay:"+Math.min(i,8)*40+"ms");d.className="tbi tbc";
+var top=E("div","display:flex;gap:12px;align-items:center;padding:14px");top.appendChild(ava(r.shop_name,58,24));
+top.appendChild(E("div","flex:1;min-width:0;text-align:left","<div style='font-weight:800;font-size:17px'>"+esc(r.shop_name)+"</div><div style='font-size:12px;font-weight:700;color:#2f6fe0;margin-top:4px'>"+(f?"⭐ À la une · ":"")+(r.user_id===uid?"Ma boutique · ":"")+(n?n+" produit"+(n>1?"s":""):"Vitrine en préparation")+"</div>"));d.appendChild(top);
+if(r.description)d.appendChild(E("div",CL+"-webkit-line-clamp:3;font-size:13px;color:"+t.sub+";padding:0 14px 12px;line-height:1.45;text-align:left",esc(r.description)));
+d.appendChild(E("div","padding:11px 14px;border-top:1px solid "+t.bd+";font-weight:800;font-size:13px;color:#2f6fe0;text-align:center","Voir la boutique ›"));
+d.onclick=function(){openShop(r)};return d}
+function draw(){var f=q.value.trim().toLowerCase();var a=rows.filter(function(r){return!f||((r.shop_name||"")+" "+(r.description||"")).toLowerCase().indexOf(f)>-1});L.innerHTML="";
+if(!a.length){L.appendChild(E("div","text-align:center;padding:34px 16px;color:"+t.sub,"Aucun résultat"));return}
+a.forEach(function(r,i){L.appendChild(card(r,i))})}
+q.oninput=draw;draw()}
+window.__tbTab=function(){if(document.getElementById("tbTab"))return;sty();var t=th(),p=page("tbTab","Boutiques",t,true);
+build(p.o,p.c,t).catch(function(){})};
+})();

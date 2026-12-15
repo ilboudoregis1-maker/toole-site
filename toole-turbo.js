@@ -15,7 +15,7 @@ function save(bl,name){
 function download(v){
   var src=v&&(v.currentSrc||v.src);if(!src)return toast("Vidéo pas encore chargée");
   toast("Téléchargement…");
-  getBlob(src).then(function(bl){var n="TOOLE_"+Date.now()+(/webm/.test(bl.type)?".webm":".mp4");return save(bl,n).then(function(){toast("Vidéo enregistrée dans Téléchargements")})})
+  getBlob(src).then(function(bl){if(window.__tfinBlob)return window.__tfinBlob(bl,"");var n="TOOLE_"+Date.now()+(/webm/.test(bl.type)?".webm":".mp4");return save(bl,n).then(function(){toast("Vidéo enregistrée dans Téléchargements")})})
   .catch(function(){toast("Téléchargement impossible pour cette vidéo")})}
 var st=document.createElement("style");
 st.textContent=".dc-vid{position:relative}.tt-dl{position:absolute;top:8px;right:8px;z-index:4;width:38px;height:38px;border-radius:50%;border:0;padding:0;margin:0;background:rgba(0,0,0,.5);color:#fff;font-size:18px;line-height:38px;text-align:center}.tt-dl:active{background:rgba(0,0,0,.8)}"
@@ -32,3 +32,5 @@ function addTv(){document.querySelectorAll("#tvScr .tvi").forEach(function(it){
   b.onclick=function(e){e.stopPropagation();e.preventDefault();download(it.querySelector("video"))};var sh=[].filter.call(r.children,function(x){return /Partager/i.test(x.textContent)})[0];if(sh)r.insertBefore(b,sh);else r.appendChild(b)})}
 setInterval(addDc,1800);setInterval(addTv,1500);
 })();
+
+/*fin-obl*/

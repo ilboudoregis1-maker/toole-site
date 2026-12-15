@@ -34,7 +34,7 @@ var f=window.api||(typeof api==='function'?api:null);if(!f)return;
 try{var rows=await f('/rest/v1/statuts_admin?select=*&actif=eq.true&limit=50');
  var now=Date.now(),ok=(rows||[]).filter(function(r){return r&&r.texte&&(!r.expire_le||new Date(r.expire_le).getTime()>now)});
  ok.sort(function(x,y){return new Date(y.created_at||y.expire_le||0)-new Date(x.created_at||x.expire_le||0)});
- CUR=ok[0]||null;paint()}catch(e){window.__annErr=e&&e.message}}
+ CUR=ok[0]||null;if(CUR){var k='ann_seen_'+CUR.id;if(localStorage.getItem(k))CUR=null;else localStorage.setItem(k,'1')}paint()}catch(e){window.__annErr=e&&e.message}}
 function boot(){setTimeout(load,1500);setInterval(load,300000);setInterval(paint,2500);
 D.addEventListener('visibilitychange',function(){if(!D.hidden)load()});
 ['scrList','scrStatuts'].forEach(function(id){var e=$(id);if(e)new MutationObserver(function(){clearTimeout(T);T=setTimeout(function(){paint();load()},400)}).observe(e,{attributes:true,attributeFilter:['class']})})}

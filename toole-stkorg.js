@@ -34,8 +34,9 @@ function deco(ov){var q=ov.querySelector("input[type=search]"),grid=ov.querySele
 tag();var old=ov.querySelector(".tk4c");if(old)old.remove();
 var sh=grid.parentNode,tabs=t0.parentNode,bAll=tabs.children[0],hid=(tabs.style.display="none"),bFav=tabs.children[1],SENT="zzq9z",busy=false;
 var home=el("div","zo-home"),bar=el("div","zo-bar"),back=el("button","","‹ Catégories"),ttl=el("b","","");bar.appendChild(back);bar.appendChild(ttl);sh.insertBefore(bar,grid);sh.insertBefore(home,grid);
-function fire(v){busy=true;q.value=v;q.dispatchEvent(new Event("input",{bubbles:true}));busy=false}
-function showHome(){fire(SENT);grid.style.setProperty("display","none","important");bar.style.display="none";home.style.display="grid";home.scrollTop=0}
+var autoQ=null;function fire(v){busy=true;autoQ=v;q.value=v;q.style.color=/^zc\d+z$/.test(v)?"transparent":"";q.dispatchEvent(new Event("input",{bubbles:true}));busy=false}
+q.addEventListener("focus",function(){if(autoQ!==null&&q.value===autoQ){q.value="";q.style.color=""}});
+function showHome(){fire(SENT);q.value="";grid.style.setProperty("display","none","important");bar.style.display="none";home.style.display="grid";home.scrollTop=0}
 function showList(title,query){home.style.display="none";bar.style.display="flex";ttl.textContent=title;fire(query)}
 function block(ic,name,n,h,f){var b=el("button","zo-b");b.type="button";b.style.background="linear-gradient(135deg,hsl("+h+",85%,58%),hsl("+(h+28)+",80%,46%))";b.appendChild(el("i","",ic));b.appendChild(el("b","",name));if(n!=null)b.appendChild(el("span","",n+" stickers"));b.onclick=f;home.appendChild(b)}
 var fv=0;try{fv=(window.__tfav&&window.__tfav.get().length)||0}catch(e){}
@@ -46,7 +47,7 @@ if(window.__tmasc_n)block("🦁","Mascottes",window.__tmasc_n,20,function(){show
 NAMES.forEach(function(nm,i){var n=counts[i]||0;if(!n)return;block(ICONS[i],nm,n,(i*47+190)%360,function(){showList(ICONS[i]+" "+nm+" ("+n+")","zc"+i+"z")})});
 back.onclick=showHome;
 bAll.addEventListener("click",function(){setTimeout(showHome,0)});
-q.addEventListener("input",function(){if(busy)return;var v=q.value.trim();if(!v){showHome();return}home.style.display="none";bar.style.display="flex";ttl.textContent="🔍 Résultats"});
+q.addEventListener("input",function(){if(busy)return;autoQ=null;q.style.color="";var v=q.value.trim();if(!v){showHome();return}home.style.display="none";bar.style.display="flex";ttl.textContent="🔍 Résultats"});
 if(bFav.className.indexOf("on")>-1){home.style.display="none";bar.style.display="flex";ttl.textContent="⭐ Favoris"}else showHome()}
 tag();
 new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.id==="tstk3"){try{deco(n)}catch(e){}n.classList.add("zo-on")}})})}).observe(document.body,{childList:true});

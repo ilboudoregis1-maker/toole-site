@@ -21,10 +21,10 @@ window.addEventListener("focus",function(){D("retour appli");
 setTimeout(function(){D("fichiers: "+(PK.files?PK.files.length:-1))},2500)},{once:true});
 PK.click()}
 function mmss(s){s=Math.floor(s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
-function stk(stage,o,edit,sel){o.s=o.s||1;var el=document.createElement("div");el.textContent=o.t||o.e;
+function stk(stage,o,edit,sel){o.s=o.s||1;var el=document.createElement("div");el.textContent=(o.k||o.fx)?"":(o.t||o.e);
 el.style.cssText="position:absolute;transform:translate(-50%,-50%);touch-action:none;line-height:1.1;white-space:nowrap;padding:2px 4px;left:"+o.x+"%;top:"+o.y+"%";
 if(o.t){el.style.fontWeight="800";el.style.color="#fff";el.style.textShadow="0 0 8px #00e5ff,0 2px 6px rgba(0,0,0,.8)"}
-o._fs=function(){el.style.fontSize=Math.round(stage.clientWidth*(o.t?0.07:0.16)*o.s)+"px"};o._fs();o._el=el;
+if(window.TWOW&&(o.k||o.fx))TWOW.domMount(o,el);o._fs=function(){var px=Math.round(stage.clientWidth*(o.t?(o.fx?0.09:0.07):0.16)*o.s);el.style.fontSize=px+"px";if(window.TWOW&&(o.k||o.fx))TWOW.domSize(o,el,px,stage.clientWidth)};o._fs();o._el=el;
 if(edit){el.onpointerdown=function(ev){el.setPointerCapture(ev.pointerId);el._d=1;sel(o)};
 el.onpointermove=function(ev){if(!el._d)return;var r=stage.getBoundingClientRect();o.x=Math.max(0,Math.min(100,(ev.clientX-r.left)/r.width*100));o.y=Math.max(0,Math.min(100,(ev.clientY-r.top)/r.height*100));el.style.left=o.x+"%";el.style.top=o.y+"%"};
 el.onpointerup=function(){el._d=0}}
@@ -41,8 +41,8 @@ ov.onclick=function(e){if(e.target===ov)ov.remove()};
 var sh=document.createElement("div");sh.style.cssText="width:100%;background:#fff;border-top:4px solid #00a8c8;border-radius:22px 22px 0 0;padding:16px 16px 26px;color:#0b2a3a";
 sh.innerHTML='<div style="font:800 15px \'Exo 2\',sans-serif;letter-spacing:.14em;color:#0097a7">NOUVEAU STATUT</div><button class="tsc" id="cV"><i>🎬</i><span>Vidéo<small>'+(window.__tvDur?window.__tvDur():30)+' secondes max, rognage, musique, stickers</small></span></button><button class="tsc" id="cP"><i>🖼</i><span>Photo + son<small>15 secondes avec la musique de ton téléphone</small></span></button><button class="tsc" id="cT"><i>✍️</i><span>Texte<small>Un message sur fond de couleur</small></span></button>';
 ov.appendChild(sh);document.body.appendChild(ov);
-sh.querySelector("#cV").onclick=function(){ov.remove();studio("video")};
-sh.querySelector("#cP").onclick=function(){ov.remove();studio("photo")};
+sh.querySelector("#cV").onclick=function(){ov.remove();if(window.tpsStatut)window.tpsStatut("video");else studio("video")};
+sh.querySelector("#cP").onclick=function(){ov.remove();if(window.tpsStatut)window.tpsStatut("photo");else studio("photo")};
 sh.querySelector("#cT").onclick=function(){ov.remove();textStatus()}};
 function textStatus(){
 var bi=0,ed=document.createElement("div");ed.id="tsEd";
@@ -63,7 +63,7 @@ ed.style.cssText="position:fixed;inset:0;z-index:99997;background:linear-gradien
 ed.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:12px 14px"><button id="tsX" style="background:none;border:0;font-size:24px;color:#0097a7">✕</button><b style="flex:1;color:#0097a7">'+(ph?"PHOTO + SON":"STUDIO VIDÉO")+'</b><button id="tsU" class="tsb go" style="flex:0 0 auto;padding:10px 20px">Publier</button></div>'
 +'<div id="tsS" style="position:relative;height:44vh;aspect-ratio:9/16;margin:0 auto;background:linear-gradient(160deg,#00e5ff,#e6faff);border:1px solid rgba(0,229,255,.6);box-shadow:0 0 24px rgba(0,229,255,.35);border-radius:16px;overflow:hidden;touch-action:none;flex:0 0 auto"><video id="tsV" playsinline loop muted style="width:100%;height:100%;object-fit:cover;display:none"></video><img id="tsI" style="width:100%;height:100%;object-fit:contain;background:#000;display:none"><div id="tsH" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0097a7;font-size:14px;text-align:center;padding:12px">'+(ph?"Choisis une photo (15 s avec ton son)":"Choisis une vidéo ("+(window.__tvDur?window.__tvDur():30)+" s max)")+'</div></div>'
 +'<div id="tsTr" class="tsp" style="display:none"><div id="tsTl" style="margin-bottom:4px;color:#0097a7"></div>Début<input type="range" id="tsRa" class="tsr" step="0.1" value="0">Fin<input type="range" id="tsRb" class="tsr" step="0.1" value="0"></div>'
-+'<div style="display:flex;gap:8px;padding:8px 14px"><button class="tsb" id="tsBv">'+(ph?"🖼 Photo":"🎬 Vidéo")+'</button><button class="tsb" id="tsBm">🎵 Musique</button><button class="tsb" id="tsBs">😀 Sticker</button></div>'
++'<div style="display:flex;gap:8px;padding:8px 14px"><button class="tsb" id="tsBv">'+(ph?"🖼 Photo":"🎬 Vidéo")+'</button><button class="tsb" id="tsBm">🎵 Musique</button><button class="tsb" id="tsBs">✨ Stickers &amp; styles</button></div>'
 +'<div id="tsM" class="tsp" style="display:none"></div>'
 +'<div id="tsK" class="tsp" style="display:none"><div id="tsE" style="display:flex;gap:10px;overflow-x:auto;font-size:30px"></div><div style="display:flex;gap:8px;margin-top:8px"><input id="tsTx" class="tsin" maxlength="40" placeholder="Texte à coller" style="flex:1;min-width:0"><button class="tsb" id="tsAt" style="flex:0 0 auto">Ajouter</button></div><div style="display:flex;gap:8px;margin-top:8px"><button class="tsb" id="tsMi">➖ Petit</button><button class="tsb" id="tsPl">➕ Grand</button><button class="tsb" id="tsDl">🗑</button></div><div style="font-size:12px;opacity:.6;margin-top:6px">Touche un sticker pour le choisir, glisse-le pour le placer.</div></div>'
 +'<div style="padding:4px 14px"><input id="tsT" class="tsin" maxlength="200" placeholder="Légende (facultatif)"></div><div id="tsP" style="padding:8px 14px 24px;font-size:13px;color:#0097a7"></div>';
@@ -89,15 +89,15 @@ var n=b.querySelector("#tsMn"),r=b.querySelector("#tsMr");function l2(){n.textCo
 r.oninput=function(){S.ms=+r.value;l2();au.pause()};
 b.querySelector("#tsMp").onclick=function(){if(S.v){vid.currentTime=S.a;vid.play()}au.currentTime=S.ms;au.play();clearTimeout(au._t);au._t=setTimeout(function(){au.pause()},L*1000)}}})};
 $("tsBs").onclick=function(){var k=$("tsK");k.style.display=k.style.display==="none"?"block":"none"};
-var E=$("tsE");EM.forEach(function(e){var b=document.createElement("span");b.textContent=e;b.onclick=function(){var o={e:e,x:50,y:50,s:1};S.st.push(o);stk(stage,o,true,sel);sel(o)};E.appendChild(b)});
-$("tsAt").onclick=function(){var v=$("tsTx").value.trim();if(!v)return;var o={t:v,x:50,y:50,s:1};S.st.push(o);stk(stage,o,true,sel);sel(o);$("tsTx").value=""};
+var E=$("tsE");if(window.TWOW){var pb=document.createElement("button");pb.className="tsb";pb.textContent="Stickers WAOUH";pb.onclick=function(){TWOW.pickSticker(function(id){var o={k:id,x:50,y:50,s:1.3};S.st.push(o);stk(stage,o,true,sel);sel(o)})};E.appendChild(pb);var pc=document.createElement("button");pc.className="tsb";pc.textContent="Style du texte";pc.onclick=function(){if(!S.sel||!S.sel.t){toast("Touche d'abord un texte");return}var o=S.sel;TWOW.pickFx(o.t,function(fx){o._el.remove();o.fx=fx;delete o._cv;stk(stage,o,true,sel);sel(o)})};E.appendChild(pc)}else{EM.forEach(function(e){var b=document.createElement("span");b.textContent=e;b.onclick=function(){var o={e:e,x:50,y:50,s:1};S.st.push(o);stk(stage,o,true,sel);sel(o)};E.appendChild(b)});}
+$("tsAt").onclick=function(){var v=$("tsTx").value.trim();if(!v)return;function add(fx){var o={t:v,x:50,y:50,s:1};if(fx)o.fx=fx;S.st.push(o);stk(stage,o,true,sel);sel(o);$("tsTx").value=""}if(window.TWOW)TWOW.pickFx(v,add);else add()};
 function sz(d){if(!S.sel)return toast("Touche un sticker d'abord");S.sel.s=Math.max(.4,Math.min(4,S.sel.s+d));S.sel._fs()}
 $("tsMi").onclick=function(){sz(-.2)};$("tsPl").onclick=function(){sz(.2)};
 $("tsDl").onclick=function(){if(!S.sel)return;S.sel._el.remove();S.st=S.st.filter(function(z){return z!==S.sel});S.sel=null};
 $("tsU").onclick=async function(){var u=this,cap=$("tsT").value.trim();
 if(ph&&!S.p){toast("Choisis une photo");return}if(!ph&&!S.v){toast("Choisis une vidéo");return}
 u.disabled=true;if(au)au.pause();vid.pause();
-try{var d={v:null,p:null,m:null,l:S.L,a:Math.round(S.a*10)/10,b:Math.round(S.b*10)/10,ms:S.ms,s:S.st.map(function(s){var r={x:Math.round(s.x),y:Math.round(s.y),s:Math.round(s.s*100)/100};if(s.t)r.t=s.t;else r.e=s.e;return r})};
+try{var d={v:null,p:null,m:null,l:S.L,a:Math.round(S.a*10)/10,b:Math.round(S.b*10)/10,ms:S.ms,s:S.st.map(function(s){var r={x:Math.round(s.x),y:Math.round(s.y),s:Math.round(s.s*100)/100};if(s.t)r.t=s.t;else if(s.k)r.k=s.k;else r.e=s.e;if(s.fx)r.fx=s.fx;return r})};
 if(ph)d.p=(await up(S.p,function(p){P.textContent="Envoi photo "+p+"%"},"image")).replace("/upload/","/upload/w_1080,c_limit,q_auto/");
 else d.v=await up(S.v,function(p){P.textContent="Envoi vidéo "+p+"%"});
 if(S.m)d.m=await up(S.m,function(p){P.textContent="Envoi musique "+p+"%"});

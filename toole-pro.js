@@ -1,7 +1,7 @@
 /* TÕÕLé PRO — réglages avancés, mode sombre, taille du texte, navigation propre, robustesse */
 (function () {
   'use strict';
-  var VERSION = '2.9.6';
+  var VERSION = '3.0.0';
   try{
     var capA=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;
     if(capA&&capA.getInfo)capA.getInfo().then(function(i){
@@ -102,8 +102,22 @@
     var ab = document.createElement('div');
     ab.appendChild(row(L('Version', 'Version'), VERSION));
     ab.appendChild(row(L('Site TÕÕLé', 'TÕÕLé website'), '›', function () { try { window.open('https://ilboudoregis1-maker.github.io/toole-officiel/', '_system'); } catch (e) { } }));
+    body.appendChild(group(L('À propos', 'About'), ab));
+
+    /* Nouveautés de la version */
+    var nv = document.createElement('div');
+    [
+      [L('Caméra fluide 720p', 'Smooth 720p camera'), L('suit ton visage', 'follows your face')],
+      [L('Rognage de la musique', 'Music trimming'), L('avant enregistrement', 'before recording')],
+      [L('Musique synchronisée', 'Synced music'), L('démarre avec la vidéo', 'starts with the video')],
+      [L('Enregistrement MP4', 'MP4 recording'), L('montage plus fiable', 'more reliable editing')],
+      [L('Télécharger les chansons', 'Download songs'), L('dans Nouveautés', 'in Nouveautés')],
+      [L('Son du fil isolé', 'Isolated feed sound'), L('pendant caméra et montage', 'during camera and editing')],
+      [L('Traductions anglaises', 'English translations'), L('carte ID, bulles, boutiques', 'ID card, bubbles, shops')]
+    ].forEach(function (it) { nv.appendChild(row(it[0], it[1])); });
+    body.appendChild(group(L('Nouveautés 3.0.0', "What's new in 3.0.0"), nv));
     var v = document.createElement('div'); v.className = 'pro-ver'; v.textContent = 'TÕÕLé · Burkina Faso';
-    body.appendChild(group(L('À propos', 'About'), ab)); body.appendChild(v);
+    body.appendChild(v);
     if (window.TOOLE_setLang) { /* traduit les nouveaux blocs si besoin */ }
   }
   function rebuildLocalizedBits() {

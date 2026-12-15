@@ -290,6 +290,14 @@
     });
     item("\uD83C\uDFAC", "Vidéo", function () { iv.click(); });
     item("\uD83D\uDCCE", "Fichier", function () { iff.click(); });
+    if (document.getElementById("txt") && document.getElementById("txt").offsetParent) item("\uD83D\uDCCD", "Position", function () {
+      var t = document.getElementById("txt");
+      T("Localisation en cours…");
+      window.TooleLoc.get().then(function (p) {
+        t.value = "\uD83D\uDCCD Ma position : https://www.google.com/maps?q=" + p.lat.toFixed(5) + "," + p.lng.toFixed(5);
+        if (typeof send === "function") send();
+      }).catch(function () { T("Active la localisation pour envoyer ta position"); });
+    });
     o.onclick = function (e) { if (e.target === o) o.remove(); };
     o.appendChild(b); document.body.appendChild(o);
   }
@@ -300,6 +308,7 @@
     b.setAttribute("aria-label", "Joindre"); b.innerHTML = CLIP;
     var iv = document.createElement("input"); iv.type = "file"; iv.accept = "video/*"; iv.style.display = "none";
     var iff = document.createElement("input"); iff.type = "file"; iff.style.display = "none";
+    window.__tsendVideo = sendVideo; window.__tsendFile = sendFile;
     iv.onchange = function () { var f = iv.files && iv.files[0]; iv.value = ""; sendVideo(f); };
     iff.onchange = function () { var f = iff.files && iff.files[0]; iff.value = ""; sendFile(f); };
     b.onclick = function (e) { e.preventDefault(); menu(iv, iff); };
